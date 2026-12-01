@@ -2,7 +2,7 @@
 // Bu dosyada bilerek bırakılmış hatalar var. Görev dokümanını takip ederek düzelt.
 
 const products = [
-  { id: "mug", name: "Seramik Kupa", price: "289", emoji: "☕" },
+  { id: "mug", name: "Seramik Kupa", price: 289, emoji: "☕" },
   { id: "notebook", name: "Günlük Defter", price: 349, emoji: "📓" },
   { id: "candle", name: "Vanilya Mum", price: 429, emoji: "🕯️" }
 ];
@@ -77,7 +77,7 @@ function removeFromCart(productId) {
 }
 
 function calculateTotals() {
-  let subtotal = cart.reduce((total, item) => total + item.price * item.quantity, "0");
+  let subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
   let discount = 0;
 
   if (subtotal > DISCOUNT_LIMIT) {
