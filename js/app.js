@@ -8,7 +8,7 @@ const products = [
 ];
 
 let cart = [];
-const TAX_RATE = 20;
+const TAX_RATE = 0.20;
 const DISCOUNT_LIMIT = 1000;
 const DISCOUNT_RATE = 0.10;
 
