@@ -80,7 +80,7 @@ function calculateTotals() {
   let subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
   let discount = 0;
 
-  if (subtotal > DISCOUNT_LIMIT) {
+  if (subtotal >= DISCOUNT_LIMIT) {
     discount = subtotal * DISCOUNT_RATE;
   }
 
