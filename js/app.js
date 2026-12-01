@@ -35,7 +35,7 @@ function showToast(message) {
 }
 
 function addToCart(productId) {
-  const selectedProduct = products.find(product => product.id = productId);
+  const selectedProduct = products.find(product => product.id === productId);
 
   if (!selectedProduct) {
     showToast("Ürün bulunamadı.");
