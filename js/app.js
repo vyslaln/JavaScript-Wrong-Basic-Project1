@@ -150,7 +150,7 @@ cartItemsElement.addEventListener("click", event => {
 });
 
 document.querySelector("#checkout-button").addEventListener("click", () => {
-  if (cart.length = 0) {
+  if (cart.length === 0) {
     showToast("Önce sepetine ürün eklemelisin.");
     return;
   }
