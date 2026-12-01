@@ -133,7 +133,7 @@ function renderCart() {
 
 document.querySelectorAll("[data-add]").forEach(button => {
   button.addEventListener("click", function () {
-    addToCart(button.dataset.id);
+    addToCart(button.dataset.add);
   });
 });
 
