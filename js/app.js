@@ -95,7 +95,7 @@ function renderCart() {
   const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
 
   cartCountElement.textContent = totalQuantity;
-  headerCountElement.textContent = cart.length;
+  headerCountElement.textContent = totalQuantity;
 
   if (cart.length === 0) {
     cartItemsElement.innerHTML = `
