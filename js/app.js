@@ -45,7 +45,7 @@ function addToCart(productId) {
   const existingItem = cart.find(item => item.id === productId);
 
   if (existingItem) {
-    existingItem.quantity = existingItem.quantity + "1";
+    existingItem.quantity = existingItem.quantity + 1;
   } else {
     cart.push({
       ...selectedProduct,
