@@ -2,13 +2,13 @@
 // Bu dosyada bilerek bırakılmış hatalar var. Görev dokümanını takip ederek düzelt.
 
 const products = [
-  { id: "mug", name: "Seramik Kupa", price: "289", emoji: "☕" },
+  { id: "mug", name: "Seramik Kupa", price: 289, emoji: "☕" },
   { id: "notebook", name: "Günlük Defter", price: 349, emoji: "📓" },
   { id: "candle", name: "Vanilya Mum", price: 429, emoji: "🕯️" }
 ];
 
 let cart = [];
-const TAX_RATE = 20;
+const TAX_RATE = 0.20;
 const DISCOUNT_LIMIT = 1000;
 const DISCOUNT_RATE = 0.10;
 
@@ -35,7 +35,7 @@ function showToast(message) {
 }
 
 function addToCart(productId) {
-  const selectedProduct = products.find(product => product.id = productId);
+  const selectedProduct = products.find(product => product.id === productId);
 
   if (!selectedProduct) {
     showToast("Ürün bulunamadı.");
@@ -45,7 +45,7 @@ function addToCart(productId) {
   const existingItem = cart.find(item => item.id === productId);
 
   if (existingItem) {
-    existingItem.quantity = existingItem.quantity + "1";
+    existingItem.quantity = existingItem.quantity + 1;
   } else {
     cart.push({
       ...selectedProduct,
@@ -77,10 +77,10 @@ function removeFromCart(productId) {
 }
 
 function calculateTotals() {
-  let subtotal = cart.reduce((total, item) => total + item.price * item.quantity, "0");
+  let subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
   let discount = 0;
 
-  if (subtotal > DISCOUNT_LIMIT) {
+  if (subtotal >= DISCOUNT_LIMIT) {
     discount = subtotal * DISCOUNT_RATE;
   }
 
@@ -95,7 +95,7 @@ function renderCart() {
   const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
 
   cartCountElement.textContent = totalQuantity;
-  headerCountElement.textContent = cart.length;
+  headerCountElement.textContent = totalQuantity;
 
   if (cart.length === 0) {
     cartItemsElement.innerHTML = `
@@ -133,7 +133,7 @@ function renderCart() {
 
 document.querySelectorAll("[data-add]").forEach(button => {
   button.addEventListener("click", function () {
-    addToCart(button.dataset.id);
+    addToCart(button.dataset.add);
   });
 });
 
@@ -150,7 +150,7 @@ cartItemsElement.addEventListener("click", event => {
 });
 
 document.querySelector("#checkout-button").addEventListener("click", () => {
-  if (cart.length = 0) {
+  if (cart.length === 0) {
     showToast("Önce sepetine ürün eklemelisin.");
     return;
   }
